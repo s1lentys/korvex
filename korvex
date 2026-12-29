@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KORVEX — Gaming Platform</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #090909;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    height: 75px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #252525;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: #ed1835;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    color: #aaa;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: white;
+}
+
+.hero {
+    padding: 110px 7% 85px;
+    background:
+    radial-gradient(ellipse at 80% 10%,
+    #381018 0%, transparent 45%);
+}
+
+.tag {
+    color: #ed1835;
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+h1 {
+    font-size: clamp(45px, 8vw, 85px);
+    margin: 25px 0;
+    line-height: 1;
+}
+
+h1 span {
+    color: #ed1835;
+}
+
+.description {
+    color: #aaa;
+    max-width: 550px;
+    line-height: 1.7;
+    font-size: 17px;
+}
+
+.buttons {
+    margin-top: 30px;
+    display: flex;
+    gap: 15px;
+}
+
+.button {
+    padding: 14px 23px;
+    background: #ed1835;
+    border-radius: 6px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.button.secondary {
+    background: #181818;
+    border: 1px solid #333;
+}
+
+.stats {
+    padding: 30px 7% 70px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.stat {
+    background: #141414;
+    border: 1px solid #292929;
+    border-radius: 12px;
+    padding: 27px;
+}
+
+.stat-title {
+    color: #aaa;
+    font-size: 13px;
+}
+
+.number {
+    font-size: 42px;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.stat-description {
+    color: #777;
+    font-size: 13px;
+}
+
+.status {
+    grid-column: 1 / -1;
+    color: #777;
+    font-size: 12px;
+}
+
+.section {
+    padding: 20px 7% 80px;
+}
+
+.section h2 {
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: #141414;
+    border: 1px solid #292929;
+    border-radius: 10px;
+    padding: 25px;
+    min-height: 170px;
+}
+
+.card-number {
+    color: #ed1835;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.card h3 {
+    margin: 20px 0 10px;
+}
+
+.card p {
+    color: #999;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+footer {
+    padding: 25px 7%;
+    border-top: 1px solid #252525;
+    color: #777;
+    font-size: 13px;
+}
+
+@media(max-width: 700px) {
+    nav {
+        gap: 10px;
+    }
+
+    nav a {
+        font-size: 11px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        gap: 10px;
+    }
+
+    .stat {
+        padding: 15px;
+    }
+
+    .number {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">KOR<span>V</span>EX</div>
+
+    <nav>
+        <a href="#features">Platform</a>
+        <a href="#community">Community</a>
+        <a href="#stats">Statistics</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="tag">THE NEXT GAMING PLATFORM</div>
+
+    <h1>
+        GAMING<br>
+        <span>WITHOUT LIMITS.</span>
+    </h1>
+
+    <p class="description">
+        Discover games, build your library and connect
+        with players. Everything you need in one platform.
+    </p>
+
+    <div class="buttons">
+        <a href="#features" class="button">Explore KORVEX</a>
+        <a href="#community" class="button secondary">Community</a>
+    </div>
+</section>
+
+<section class="stats" id="stats">
+
+    <div class="stat">
+        <div class="stat-title">● PLAYERS ONLINE</div>
+        <div class="number" id="online">—</div>
+        <div class="stat-description">
+            Currently connected
+        </div>
+    </div>
+<div class="stat">
+        <div class="stat-title">PLAYING NOW</div>
+        <div class="number" id="playing">—</div>
+        <div class="stat-description">
+            Currently playing a game
+        </div>
+    </div>
+
+    <div class="status" id="status">
+        Connecting to KORVEX servers...
+    </div>
+
+</section>
+
+<section class="section" id="features">
+
+    <h2>One platform. Your games.</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="card-number">01</div>
+            <h3>Game Library</h3>
+            <p>
+                Keep all your games organised
+                in one place.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="card-number">02</div>
+            <h3>Game Store</h3>
+            <p>
+                Discover games from independent
+                developers.
+            </p>
+        </div>
+
+        <div class="card" id="community">
+            <div class="card-number">03</div>
+            <h3>Community</h3>
+            <p>
+                Connect with friends and
+                find people to play with.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    © <span id="year"></span> KORVEX. Built for players.
+</footer>
+
+<script>
+
+// ВСТАВИШ СЮДИ АДРЕС СВОГО СЕРВЕРА
+const API_URL = "https://YOUR-BACKEND-URL";
+
+async function updateStats() {
+
+    const status = document.getElementById("status");
+
+    if (API_URL.includes("YOUR-BACKEND-URL")) {
+        status.textContent =
+            "Statistics server is not connected yet.";
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            API_URL + "/api/stats",
+            { cache: "no-store" }
+        );
+
+        if (!response.ok) {
+            throw new Error("Server error");
+        }
+
+        const data = await response.json();
+
+        document.getElementById("online").textContent =
+            Number(data.online).toLocaleString();
+
+        document.getElementById("playing").textContent =
+            Number(data.playing).toLocaleString();
+
+        status.textContent =
+            "Live statistics • Updated " +
+            new Date(data.updated_at).toLocaleTimeString();
+
+    } catch (error) {
+
+        status.textContent =
+            "Statistics temporarily unavailable.";
+
+    }
+}
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+updateStats();
+
+setInterval(updateStats, 15000);
+
+</script>
+
+</body>
+</html>
